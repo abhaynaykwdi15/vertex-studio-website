@@ -35,7 +35,11 @@ document.addEventListener('DOMContentLoaded', () => {
   youtubeLinks.forEach((el) => { el.href = SITE_CONFIG.youtubeUrl || '#'; });
 
   const canonical = document.querySelector('link[rel="canonical"]');
-  if (canonical && SITE_CONFIG.canonicalUrl) {
-    canonical.href = SITE_CONFIG.canonicalUrl + window.location.pathname;
+  if (canonical) {
+    const base =
+      SITE_CONFIG.canonicalUrl && !SITE_CONFIG.canonicalUrl.includes('yourdomain.com')
+        ? SITE_CONFIG.canonicalUrl
+        : window.location.origin;
+    canonical.href = base + window.location.pathname;
   }
 });

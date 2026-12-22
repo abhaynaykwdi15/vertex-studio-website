@@ -17,18 +17,31 @@ const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/vertex
 let dbConnected = false;
 
 const allowedOrigins = new Set(
-  [process.env.CLIENT_URL, `http://localhost:${PORT}`, `http://127.0.0.1:${PORT}`].filter(Boolean)
+  [
+    process.env.CLIENT_URL,
+    process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : null,
+    `http://localhost:${PORT}`,
+    `http://127.0.0.1:${PORT}`,
+  ].filter(Boolean)
 );
 
+app.set('trust proxy', 1);
 app.use(express.json({ limit: '15kb' }));
 app.use(
-  cors({
-    origin(origin, callback) {
-      if (!origin || allowedOrigins.has(origin)) {
-        return callback(null, true);
+  cors((req, callback) => {
+    const origin = req.header('Origin');
+    if (!origin || allowedOrigins.has(origin)) {
+      return callback(null, { origin: true });
+    }
+    try {
+      const originHost = new URL(origin).host;
+      if (originHost && originHost === req.header('Host')) {
+        return callback(null, { origin: true });
       }
-      return callback(new Error('Not allowed by CORS'));
-    },
+    } catch (_) {
+      // Ignore invalid origin URLs
+    }
+    return callback(new Error('Not allowed by CORS'));
   })
 );
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
@@ -75,17 +88,38 @@ async function seedMongoTestimonialsIfEmpty() {
   }
 }
 
-mongoose
-  .connect(MONGODB_URI, { serverSelectionTimeoutMS: 2000 })
-  .then(async () => {
+let mongoRetryTimer = null;
+
+async function connectMongo() {
+  try {
+    await mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 3000 });
     dbConnected = true;
+    if (mongoRetryTimer) {
+      clearTimeout(mongoRetryTimer);
+      mongoRetryTimer = null;
+    }
     console.log('MongoDB connected.');
     await seedMongoTestimonialsIfEmpty();
-  })
-  .catch((error) => {
+  } catch (error) {
     dbConnected = false;
     console.warn('MongoDB unavailable, using local JSON storage fallback:', error.message);
-  });
+    if (process.env.MONGODB_URI && !mongoRetryTimer) {
+      mongoRetryTimer = setTimeout(() => {
+        mongoRetryTimer = null;
+        if (!dbConnected) connectMongo();
+      }, 10000);
+    }
+  }
+}
+
+mongoose.connection.on('disconnected', () => {
+  dbConnected = false;
+});
+mongoose.connection.on('connected', () => {
+  dbConnected = true;
+});
+
+connectMongo();
 
 function getRepo() {
   if (!dbConnected) return localRepo;
@@ -341,6 +375,6 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: 'Internal server error.' });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running on port ${PORT}`);
 });
