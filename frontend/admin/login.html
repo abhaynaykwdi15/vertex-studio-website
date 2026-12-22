@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | Vertex Studio</title>
+  <meta name="description" content="Admin login for Vertex Studio dashboard." />
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+  <main class="admin-shell">
+    <section class="admin-panel">
+      <div class="admin-brand">
+        <h1>Vertex Studio</h1>
+        <p>Admin access to manage booking enquiries, contact messages, and client testimonials.</p>
+      </div>
+      <form id="adminLoginForm" class="admin-form" aria-label="Admin login form">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autocomplete="username" />
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password" />
+        <button type="submit">Login</button>
+        <div id="loginError" class="admin-error" aria-live="polite"></div>
+      </form>
+      <div class="admin-note">
+        <p>Uses environment variables ADMIN_USERNAME and ADMIN_PASSWORD.</p>
+      </div>
+    </section>
+  </main>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Vertex Studio</title>
+  <meta name="description" content="Portfolio gallery of Vertex Studio photography and cinematic films across weddings, portraits, events and more." />
+  <link rel="canonical" href="https://yourdomain.com/portfolio.html" />
+  <meta property="og:title" content="Portfolio | Vertex Studio" />
+  <meta property="og:description" content="Explore Vertex Studio's portfolio of elegant wedding, portrait, event and cinematic photography." />
+  <meta property="og:image" content="images/gallery-1.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="pageHeader">
+    <nav class="navbar">
+      <a class="logo" href="index.html">VERTEX STUDIO</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html" class="active">Portfolio</a>
+        <a href="packages.html">Packages</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a class="nav-cta" href="booking.html">Book Now</a>
+      <button class="menu-toggle" aria-label="Open navigation menu" id="mobileMenuButton">
+        <span aria-hidden="true">☰</span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="packages.html">Packages</a>
+    <a href="testimonials.html">Testimonials</a>
+    <a href="contact.html">Contact</a>
+    <a class="mobile-cta" href="booking.html">Book Now</a>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="section-header">
+        <span>PORTFOLIO</span>
+        <h2>Selected Moments From Our Studio</h2>
+        <p>Filter and discover refined visuals from wedding ceremonies, intimate portraits, events and maternity sessions.</p>
+      </div>
+      <div class="portfolio-filter" role="tablist" aria-label="Portfolio categories">
+        <button class="filter-button active" data-filter="all">All</button>
+        <button class="filter-button" data-filter="wedding">Wedding</button>
+        <button class="filter-button" data-filter="pre-wedding">Pre-Wedding</button>
+        <button class="filter-button" data-filter="events">Events</button>
+        <button class="filter-button" data-filter="portraits">Portraits</button>
+        <button class="filter-button" data-filter="maternity">Maternity</button>
+      </div>
+      <div class="gallery-grid" id="portfolioGallery">
+        <article class="gallery-item" data-category="wedding" tabindex="0" aria-label="View wedding photo" data-index="0">
+          <img src="images/gallery-1.jpg" alt="Golden hour luxury wedding portrait" loading="lazy" />
+          <div class="portfolio-tag">Wedding</div>
+        </article>
+        <article class="gallery-item" data-category="pre-wedding" tabindex="0" aria-label="View pre-wedding photo" data-index="1">
+          <img src="images/gallery-2.jpg" alt="Heritage courtyard pre-wedding portrait" loading="lazy" />
+          <div class="portfolio-tag">Pre-Wedding</div>
+        </article>
+        <article class="gallery-item" data-category="events" tabindex="0" aria-label="View events photo" data-index="2">
+          <img src="images/gallery-3.jpg" alt="Royal evening wedding celebration" loading="lazy" />
+          <div class="portfolio-tag">Events</div>
+        </article>
+        <article class="gallery-item" data-category="portraits" tabindex="0" aria-label="View portrait photo" data-index="3">
+          <img src="images/gallery-4.jpg" alt="Editorial studio portrait" loading="lazy" />
+          <div class="portfolio-tag">Portraits</div>
+        </article>
+        <article class="gallery-item" data-category="maternity" tabindex="0" aria-label="View maternity photo" data-index="4">
+          <img src="images/gallery-5.jpg" alt="Natural light maternity portrait" loading="lazy" />
+          <div class="portfolio-tag">Maternity</div>
+        </article>
+        <article class="gallery-item" data-category="wedding" tabindex="0" aria-label="View wedding photo" data-index="5">
+          <img src="images/gallery-6.jpg" alt="Traditional wedding jewelry and henna detail" loading="lazy" />
+          <div class="portfolio-tag">Wedding</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-content" role="dialog" aria-modal="true" aria-label="Image preview">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">×</button>
+      <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous image">←</button>
+      <button class="lightbox-next" id="lightboxNext" aria-label="Next image">→</button>
+      <img class="lightbox-image" id="lightboxImage" src="" alt="Expanded portfolio image" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <a class="whatsapp-fab" href="#" data-whatsapp target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>VERTEX STUDIO</h3>
+        <p>Photography • Films • Stories</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul class="footer-links">
+          <li><a href="services.html">Wedding Photography</a></li>
+          <li><a href="services.html">Pre-Wedding</a></li>
+          <li><a href="services.html">Events</a></li>
+          <li><a href="services.html">Portraits</a></li>
+          <li><a href="services.html">Cinematic Films</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Connect</h3>
+        <p>Instagram: <span data-config="instagramHandle">@vertexstudios__</span></p>
+        <p>WhatsApp: <span data-config="phoneNumber">+91 95038394407</span></p>
+        <div class="social-links">
+          <a href="#" data-config-href="instagramUrl" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" data-config-href="facebookUrl" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" data-config-href="youtubeUrl" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" data-whatsapp target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Vertex Studio. All Rights Reserved.</div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

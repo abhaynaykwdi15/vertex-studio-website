@@ -1,0 +1,15 @@
+const SITE_CONFIG = {
+  phoneNumber: '+91 95038394407',
+  emailAddress: 'vertextstudios001@gmail.com',
+  whatsappNumber: '9195038394407',
+  instagramHandle: 'vertexstudios__',
+  instagramUrl: 'https://www.instagram.com/vertexstudios__/',
+  facebookUrl: 'https://facebook.com/yourpage',
+  youtubeUrl: 'https://youtube.com/yourchannel',
+  googleMapsUrl: 'https://www.google.com/maps?q=At.+post+kadegaon+Tal.+kadegaon+Dist.+sangli',
+  googleMapsEmbedUrl: 'https://www.google.com/maps?q=At.+post+kadegaon+Tal.+kadegaon+Dist.+sangli&output=embed',
+  address: 'At. post kadegaon Tal. kadegaon Dist. sangli',
+  canonicalUrl: 'https://yourdomain.com',
+  siteTitle: 'Vertex Studio | Photography & Cinematic Films',
+  siteDescription: 'Professional wedding, pre-wedding, event and portrait photography and cinematic films by Vertex Studio.',
+};

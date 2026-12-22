@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking | Vertex Studio</title>
+  <meta name="description" content="Book your photography or cinematic film session with Vertex Studio. Submit a booking enquiry today." />
+  <link rel="canonical" href="https://yourdomain.com/booking.html" />
+  <meta property="og:title" content="Booking | Vertex Studio" />
+  <meta property="og:description" content="Book your photography or cinematic film session with Vertex Studio. Submit a booking enquiry today." />
+  <meta property="og:image" content="images/about-photo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="pageHeader">
+    <nav class="navbar">
+      <a class="logo" href="index.html">VERTEX STUDIO</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="packages.html">Packages</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a class="nav-cta" href="booking.html">Book Now</a>
+      <button class="menu-toggle" aria-label="Open navigation menu" id="mobileMenuButton">
+        <span aria-hidden="true">☰</span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="packages.html">Packages</a>
+    <a href="testimonials.html">Testimonials</a>
+    <a href="contact.html">Contact</a>
+    <a class="mobile-cta" href="booking.html">Book Now</a>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="section-header">
+        <span>BOOK YOUR DATE</span>
+        <h2>Reserve Your Photography & Film Experience</h2>
+        <p>Fill in your event details and our team will contact you to craft a customized luxury experience.</p>
+      </div>
+      <div class="form-card">
+        <form id="bookingForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="eventType">Event Type</label>
+              <select id="eventType" name="eventType" required>
+                <option value="">Select an event type</option>
+                <option>Wedding</option>
+                <option>Pre-Wedding</option>
+                <option>Engagement</option>
+                <option>Birthday</option>
+                <option>Maternity</option>
+                <option>Portrait</option>
+                <option>Corporate</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="eventDate">Event Date</label>
+              <input type="date" id="eventDate" name="eventDate" required />
+            </div>
+            <div class="form-group">
+              <label for="location">Event Location</label>
+              <input type="text" id="location" name="location" />
+            </div>
+            <div class="form-group">
+              <label for="guests">Number of Guests</label>
+              <input type="number" id="guests" name="guests" min="1" />
+            </div>
+            <div class="form-group">
+              <label for="budget">Budget</label>
+              <input type="text" id="budget" name="budget" />
+            </div>
+            <div class="form-group form-full">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+          </div>
+          <button class="btn" type="submit">Submit Enquiry</button>
+          <div id="feedbackMessage" class="form-note" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <a class="whatsapp-fab" href="#" data-whatsapp target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>VERTEX STUDIO</h3>
+        <p>Photography • Films • Stories</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul class="footer-links">
+          <li><a href="services.html">Wedding Photography</a></li>
+          <li><a href="services.html">Pre-Wedding</a></li>
+          <li><a href="services.html">Events</a></li>
+          <li><a href="services.html">Portraits</a></li>
+          <li><a href="services.html">Cinematic Films</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Connect</h3>
+        <p>Instagram: <span data-config="instagramHandle">@vertexstudios__</span></p>
+        <p>WhatsApp: <span data-config="phoneNumber">+91 95038394407</span></p>
+        <div class="social-links">
+          <a href="#" data-config-href="instagramUrl" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" data-config-href="facebookUrl" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" data-config-href="youtubeUrl" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" data-whatsapp target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Vertex Studio. All Rights Reserved.</div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
