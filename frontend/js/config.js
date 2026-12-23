@@ -1,7 +1,7 @@
 const SITE_CONFIG = {
-  phoneNumber: '+91 95038394407',
+  phoneNumber: '9503839407',
   emailAddress: 'vertextstudios001@gmail.com',
-  whatsappNumber: '9195038394407',
+  whatsappNumber: '919503839407',
   instagramHandle: 'vertexstudios__',
   instagramUrl: 'https://www.instagram.com/vertexstudios__/',
   facebookUrl: 'https://facebook.com/yourpage',
